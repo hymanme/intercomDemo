@@ -1,0 +1,84 @@
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+apply plugin: 'kotlin-kapt'
+
+
+kapt {
+    useBuildCache = false
+}
+
+
+android {
+    compileSdk 35
+    buildToolsVersion "35.0.1"
+
+    defaultConfig {
+        applicationId "com.pal.train.demo"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+
+        flavorDimensions "code"
+        resConfigs "en", "fr", "de", "it", "es" //"en_US",
+    }
+
+    buildTypes {
+        debug {
+            ext.enableCrashlytics = false
+        }
+    }
+
+    compileOptions {
+        // Flag to enable support for the new language APIs
+        coreLibraryDesugaringEnabled true
+        // Sets Java compatibility to Java 8
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+        encoding "UTF-8"
+    }
+
+    sourceSets {
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_1_8.toString()
+    }
+
+    lintOptions {
+        checkReleaseBuilds false
+        // Or, if you prefer, you can continue to check for errors in release builds,
+        // but continue the build even when errors are found:
+        abortOnError false
+    }
+
+    // 视图绑定
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation platform("com.google.firebase:firebase-bom:33.7.0")
+    implementation platform("androidx.compose:compose-bom:2024.10.00")
+    implementation "androidx.appcompat:appcompat:1.3.0"
+
+
+    implementation "androidx.compose.runtime:runtime"
+    implementation "androidx.compose.ui:ui"
+    implementation "androidx.compose.ui:ui-tooling"
+    implementation "androidx.compose.ui:ui-tooling-preview"
+    implementation "androidx.compose.foundation:foundation"
+    implementation "androidx.compose.foundation:foundation-layout"
+    implementation "androidx.compose.material3:material3"
+    implementation "androidx.compose.runtime:runtime-livedata"
+
+    // Add this lib will get error: "Variant 'androidSourcesElements-published' capability androidx.compose.foundation:foundation-layout:1.9.2 declares a runtime of a component, preferably optimized for Android, as well as attribute 'org.jetbrains.kotlin.platform.type' with value 'jvm':".
+//    implementation "io.intercom.android:intercom-sdk-base:latest.release"
+
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+}

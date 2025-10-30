@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.pal.app">
+
+    <uses-sdk tools:overrideLibrary="com.ctrip.ccbugs, com.ctrip.patch, ctrip.android.network,ctrip.android.http, ctrip.foundation, ctrip.business.communication, ctrip.android.basebusiness, ctrip.android.service, ctrip.ctdatabase, ctrip.android.pkg, ctrip.android.crash, com.ctrip.patch.contract,ctrip.android.jscore,ctrip.android.basebusinessui,ctrip.android.reactnative,com.ctrip.ibu.framework.languagedetect,com.ctrip.imlib,com.ctrip.imkit,com.ctrip.valet,com.ctrip.ibu.english,com.ctrip.cnbiz.app.dependencies,com.ctrip.ibu.hybrid,com.ctrip.basecomponents,com.ctrip.ibu.cnbase,com.ctrip.ibu.tripuikit,com.ctrip.ibu.framework.comm,ctrip.android.map,ctrip.android.mapnavigation,ctrip.android.pushserver,com.ctrip.ibu.crnplugin,com.ctrip.ibu.framework.baseview,com.ctrip.ibu.framework.cmpc,com.ctrip.ibu.utility,com.ctrip.ibu.cargo,com.ctrip.ibu.storage,com.ctrip.ibu.ctcomponentkit,com.ctrip.ibu.framework.router,com.ctrip.ibu.network,com.ctrip.ibu.framework.baseview,com.ctrip.ibu.performance" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.NFC" />
+
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Devices running Android 12L (API level 32) or lower  -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <!-- Devices running Android 13 (API level 33) or higher -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <!-- To handle the reselection within the app on Android 14 (API level 34) -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission
+        android:name="android.permission.READ_PHONE_STATE"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.RECEIVE_BOOT_COMPLETED"
+        tools:node="remove" />
+
+    <queries>
+        <package android:name="com.facebook.katana" />
+        <package android:name="com.twitter.android" />
+        <package android:name="com.facebook.orca" />
+        <package android:name="com.whatsapp" />
+        <package android:name="com.instagram.android" />
+        <package android:name="org.telegram.messenger" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:extractNativeLibs="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/appName"
+        android:largeHeap="false"
+        android:preserveLegacyExternalStorage="true"
+        android:requestLegacyExternalStorage="true"
+        android:theme="@style/AppTheme"
+        android:supportsRtl="false">
+
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false" />
+
+        <activity
+            android:name="com.pal.train.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="index"
+                    android:scheme="entrain" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
